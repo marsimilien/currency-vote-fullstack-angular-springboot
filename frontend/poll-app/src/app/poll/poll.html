@@ -1,0 +1,25 @@
+@if (isLoading()) {
+<p>Loading polls...</p>
+} @else if (errorMessage()) {
+<p role="alert">{{ errorMessage() }}</p>
+} @else if (polls.length === 0) {
+<p>No polls found.</p>
+} @else {
+@for (poll of polls; track poll.id) {
+<div class="border rounded">
+    <h2>{{ poll.question }}</h2>
+    <div class="options-list">
+        <div>{{ poll.CurrencyAmount }}</div>
+
+        @for (option of poll.options; track $index) {
+        <button class="btn btn-outline-primary m-1 mb-2">{{ option.voteOption ?? 'Option not set' }} - {{ option.voteCount }} </button>
+        }
+    </div>
+</div>
+    }
+}
+<!-- input for currency amount with ngmodel -->
+<div> 
+    <input type="number" [(ngModel)]="currencyAmount" placeholder="Enter currency amount" />
+    <button class="btn btn-primary" (click)="submitCurrency()">Submit Currency</button>
+</div>
